@@ -72,6 +72,8 @@ namespace BabahWork.Dialogue
         private void OnDestroy()
         {
             LocalizationManager.OnLanguageChanged -= RefreshCurrentNode;
+            if (_isDialogueActive)
+                Unfreeze();
         }
 
         private void RefreshCurrentNode()
@@ -136,7 +138,11 @@ namespace BabahWork.Dialogue
         {
             _currentNode = ResolveNode(_currentNode);
             DialogueNode dn = _currentNode as DialogueNode;
-            if (dn == null) yield break;
+            if (dn == null)
+            {
+                OnDialogueEnd();
+                yield break;
+            }
 
             DisplayNode(dn);
             yield return FadePanel(0f, 1f);
