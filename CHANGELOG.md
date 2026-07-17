@@ -7,3 +7,8 @@
 - Mistral AI dialogue generation and translation
 - Item inspection system via RenderTexture
 - Quest notification system
+
+
+
+## [1.0.1] - 2026-07-17
+- test
