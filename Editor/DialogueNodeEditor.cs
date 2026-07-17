@@ -12,8 +12,6 @@ namespace BabahWork.Dialogue.Editor
     {
         private Task<string> _genTask;
         private bool _genStarted;
-        private Task<string> _transTask;
-        private bool _transStarted;
         private string[] _excludes = { "m_Script", "graph", "position", "ports" };
 
         public override void OnBodyGUI()
@@ -45,7 +43,6 @@ namespace BabahWork.Dialogue.Editor
         private void DrawGenerateButton()
         {
             EditorGUILayout.Space();
-            bool busy = _genStarted || _transStarted;
 
             if (_genStarted)
             {
@@ -61,23 +58,9 @@ namespace BabahWork.Dialogue.Editor
                 }
             }
 
-            if (_transStarted)
-            {
-                if (_transTask != null && _transTask.IsCompleted)
-                {
-                    ApplyResult(_transTask.Result, ref _transStarted, ref _transTask);
-                }
-                else
-                {
-                    EditorGUILayout.LabelField("Translating...", EditorStyles.miniLabel);
-                    window.Repaint();
-                    return;
-                }
-            }
-
             EditorGUILayout.BeginHorizontal();
             {
-                EditorGUI.BeginDisabledGroup(busy);
+                EditorGUI.BeginDisabledGroup(_genStarted);
                 if (GUILayout.Button("Generate", EditorStyles.miniButton, GUILayout.Width(80)))
                 {
                     if (!MistralDialogueGenerator.HasApiKey) { ShowKeyRequired(); return; }

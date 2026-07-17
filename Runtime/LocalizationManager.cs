@@ -37,6 +37,9 @@ namespace BabahWork.Dialogue
         public void SetLanguage(string lang)
         {
             currentLanguage = lang;
+            OnLanguageChanged?.Invoke();
         }
+
+        public static System.Action OnLanguageChanged;
     }
 }

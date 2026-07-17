@@ -63,7 +63,22 @@ namespace BabahWork.Dialogue
         private void Start()
         {
             if (LocalizationManager.Instance != null)
+            {
                 LocalizationManager.Instance.SetLanguage(startupLanguage);
+                LocalizationManager.OnLanguageChanged += RefreshCurrentNode;
+            }
+        }
+
+        private void OnDestroy()
+        {
+            LocalizationManager.OnLanguageChanged -= RefreshCurrentNode;
+        }
+
+        private void RefreshCurrentNode()
+        {
+            DialogueNode dn = _currentNode as DialogueNode;
+            if (dn != null)
+                DisplayNode(dn);
         }
 
         public void StartDialogue(BabahNode.Node startNode, Transform lookTarget = null)
@@ -90,7 +105,8 @@ namespace BabahWork.Dialogue
                 _zoomCoroutine = StartCoroutine(ZoomToTarget());
             }
 
-            panelGroup.alpha = 0f;
+            if (panelGroup != null)
+                panelGroup.alpha = 0f;
             _activeCoroutine = StartCoroutine(ShowPanel());
         }
 
@@ -246,12 +262,12 @@ namespace BabahWork.Dialogue
                 if (bgImage == null)
                     bgImage = btnObj.GetComponentInChildren<Image>();
 
-                    if (btnText != null)
-                    {
-                        string choiceText = Localize(node.choices[index].locKey, node.choices[index].text);
-                        btnText.text = choiceText;
-                        btnText.raycastTarget = false;
-                    }
+                if (btnText != null)
+                {
+                    string choiceText = Localize(node.choices[index].locKey, node.choices[index].text);
+                    btnText.text = choiceText;
+                    btnText.raycastTarget = false;
+                }
 
                 HoverColorChanger hover = btnObj.AddComponent<HoverColorChanger>();
                 hover.hoverColor = hoverColor;

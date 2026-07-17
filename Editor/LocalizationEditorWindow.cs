@@ -244,7 +244,7 @@ namespace BabahWork.Dialogue.Editor
                 }
             }
 
-            var questHandlers = Resources.FindObjectsOfTypeAll<MonoBehaviour>();
+            var questHandlers = FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None);
             System.Type questHandlerType = System.Type.GetType("BabahWork.Dialogue.QuestEventHandler, Assembly-CSharp");
             if (questHandlerType != null)
             {
@@ -263,8 +263,11 @@ namespace BabahWork.Dialogue.Editor
                         var entry = quests.GetValue(q);
                         if (entry == null) continue;
 
-                        var keyField = questHandlerType.GetNestedType("QuestEntry").GetField("questLocKey");
-                        var textField = questHandlerType.GetNestedType("QuestEntry").GetField("questText");
+                        var nestedType = questHandlerType.GetNestedType("QuestEntry");
+                        if (nestedType == null) continue;
+
+                        var keyField = nestedType.GetField("questLocKey");
+                        var textField = nestedType.GetField("questText");
                         if (keyField == null || textField == null) continue;
 
                         string locKey = keyField.GetValue(entry) as string;
