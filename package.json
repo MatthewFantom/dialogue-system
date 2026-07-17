@@ -1,0 +1,20 @@
+{
+  "name": "com.babahwork.dialogue",
+  "version": "1.0.0",
+  "displayName": "BabahWork Dialogue System",
+  "description": "Dialogue system with graph editor, localization, and Mistral AI integration",
+  "unity": "2022.3",
+  "author": {
+    "name": "BabahWork",
+    "url": ""
+  },
+  "keywords": [
+    "dialogue",
+    "localization",
+    "graph"
+  ],
+  "dependencies": {
+    "com.unity.textmeshpro": "3.0.7"
+  },
+  "hideInEditor": false
+}
