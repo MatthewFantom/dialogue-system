@@ -1,6 +1,6 @@
 {
   "name": "com.babahwork.dialogue",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "displayName": "BabahWork Dialogue System",
   "description": "Dialogue system with graph editor, localization, and AI integration",
   "unity": "2022.3",
