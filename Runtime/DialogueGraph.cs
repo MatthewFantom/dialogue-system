@@ -27,6 +27,9 @@ namespace BabahWork.Dialogue
                 }
             }
 
+            if (node is QuestNode qn && string.IsNullOrEmpty(qn.locKey))
+                qn.locKey = $"{name}_{type.Name}_{System.Guid.NewGuid().ToString("N")[..8]}";
+
             return node;
         }
 

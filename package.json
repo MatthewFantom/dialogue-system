@@ -1,8 +1,8 @@
 {
   "name": "com.babahwork.dialogue",
-  "version": "1.0.6",
+  "version": "1.0.8",
   "displayName": "BabahWork Dialogue System",
-  "description": "Dialogue system with graph editor, localization, and Mistral AI integration",
+  "description": "Dialogue system with graph editor, localization, and AI integration",
   "unity": "2022.3",
   "author": {
     "name": "BabahWork",

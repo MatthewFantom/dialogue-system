@@ -51,6 +51,11 @@ namespace BabahWork.Dialogue.Editor
                     {
                         if (dg.nodes[i] is DialogueNode dn)
                             count += GenerateKeysForNode(dn, dg.name);
+                        if (dg.nodes[i] is QuestNode qn && string.IsNullOrEmpty(qn.locKey))
+                        {
+                            qn.locKey = $"{dg.name}_{qn.GetType().Name}_{System.Guid.NewGuid().ToString("N")[..8]}";
+                            count++;
+                        }
                     }
                     EditorUtility.SetDirty(dg);
                     AssetDatabase.SaveAssets();

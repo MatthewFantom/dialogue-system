@@ -10,35 +10,35 @@ namespace BabahWork.Dialogue
     public class DialogueRunner : MonoBehaviour
     {
         [Header("UI References")]
-        public RectTransform panel;
-        public CanvasGroup panelGroup;
-        public TextMeshProUGUI speakerText;
-        public TextMeshProUGUI dialogueText;
-        public RectTransform choicesContainer;
-        public GameObject choiceButtonPrefab;
+        [SerializeField] private RectTransform _panel;
+        [SerializeField] private CanvasGroup _panelGroup;
+        [SerializeField] private TextMeshProUGUI _speakerText;
+        [SerializeField] private TextMeshProUGUI _dialogueText;
+        [SerializeField] private RectTransform _choicesContainer;
+        [SerializeField] private GameObject _choiceButtonPrefab;
 
         [Header("Animation")]
-        public float fadeDuration = 0.5f;
-        public float textFadeDuration = 0.3f;
+        [SerializeField] private float _fadeDuration = 0.5f;
+        [SerializeField] private float _textFadeDuration = 0.3f;
 
         [Header("Buttons")]
-        public Color hoverColor = Color.yellow;
+        [SerializeField] private Color _hoverColor = Color.yellow;
 
         [Header("Freeze")]
-        public MonoBehaviour[] freezeComponents;
-        public bool autoFreezeCursor = true;
+        [SerializeField] private MonoBehaviour[] _freezeComponents;
+        [SerializeField] private bool _autoFreezeCursor = true;
 
         [Header("Camera Zoom")]
-        public Transform cameraHolder;
-        public float zoomDistance = 1.5f;
-        public float zoomSpeed = 2f;
+        [SerializeField] private Transform _cameraHolder;
+        [SerializeField] private float _zoomDistance = 1.5f;
+        [SerializeField] private float _zoomSpeed = 2f;
 
         [Header("Continue")]
-        public string continueButtonText = "→";
-        public bool continueOnClickPanel = true;
+        [SerializeField] private string _continueButtonText = "→";
+        [SerializeField] private bool _continueOnClickPanel = true;
 
         [Header("Localization")]
-        public string startupLanguage = "ru";
+        [SerializeField] private string _startupLanguage = "ru";
 
         [Header("Events")]
         public UnityEngine.Events.UnityEvent<string> onDialogueEvent;
@@ -52,19 +52,20 @@ namespace BabahWork.Dialogue
         private bool _wasCursorVisible;
         private CursorLockMode _prevLockState;
         private readonly List<GameObject> _activeButtons = new();
+        private Button _activePanelButton;
         private Coroutine _activeCoroutine;
 
         private void Awake()
         {
-            if (panelGroup != null)
-                panelGroup.alpha = 0f;
+            if (_panelGroup != null)
+                _panelGroup.alpha = 0f;
         }
 
         private void Start()
         {
             if (LocalizationManager.Instance != null)
             {
-                LocalizationManager.Instance.SetLanguage(startupLanguage);
+                LocalizationManager.Instance.SetLanguage(_startupLanguage);
                 LocalizationManager.OnLanguageChanged += RefreshCurrentNode;
             }
         }
@@ -100,38 +101,38 @@ namespace BabahWork.Dialogue
 
             Freeze();
 
-            if (_lookTarget != null && cameraHolder != null)
+            if (_lookTarget != null && _cameraHolder != null)
             {
-                _originalCamPos = cameraHolder.position;
-                _originalCamRot = cameraHolder.rotation;
+                _originalCamPos = _cameraHolder.position;
+                _originalCamRot = _cameraHolder.rotation;
                 _zoomCoroutine = StartCoroutine(ZoomToTarget());
             }
 
-            if (panelGroup != null)
-                panelGroup.alpha = 0f;
+            if (_panelGroup != null)
+                _panelGroup.alpha = 0f;
             _activeCoroutine = StartCoroutine(ShowPanel());
         }
 
         private IEnumerator ZoomToTarget()
         {
-            Vector3 startPos = cameraHolder.position;
-            Quaternion startRot = cameraHolder.rotation;
+            Vector3 startPos = _cameraHolder.position;
+            Quaternion startRot = _cameraHolder.rotation;
 
-            Vector3 dir = (_lookTarget.position - cameraHolder.position).normalized;
-            Vector3 targetPos = _lookTarget.position - dir * zoomDistance;
+            Vector3 dir = (_lookTarget.position - _cameraHolder.position).normalized;
+            Vector3 targetPos = _lookTarget.position - dir * _zoomDistance;
             Quaternion targetRot = Quaternion.LookRotation(_lookTarget.position - targetPos);
 
             float t = 0f;
             while (t < 1f)
             {
-                t += Time.deltaTime * zoomSpeed;
+                t += Time.deltaTime * _zoomSpeed;
                 float s = Mathf.SmoothStep(0f, 1f, t);
-                cameraHolder.position = Vector3.Lerp(startPos, targetPos, s);
-                cameraHolder.rotation = Quaternion.Slerp(startRot, targetRot, s);
+                _cameraHolder.position = Vector3.Lerp(startPos, targetPos, s);
+                _cameraHolder.rotation = Quaternion.Slerp(startRot, targetRot, s);
                 yield return null;
             }
-            cameraHolder.position = targetPos;
-            cameraHolder.rotation = targetRot;
+            _cameraHolder.position = targetPos;
+            _cameraHolder.rotation = targetRot;
         }
 
         private IEnumerator ShowPanel()
@@ -159,12 +160,12 @@ namespace BabahWork.Dialogue
             float t = 0f;
             while (t < 1f)
             {
-                t += Time.deltaTime / fadeDuration;
+                t += Time.deltaTime / _fadeDuration;
                 float s = Mathf.SmoothStep(0f, 1f, t);
-                panelGroup.alpha = Mathf.LerpUnclamped(alphaFrom, alphaTo, s);
+                _panelGroup.alpha = Mathf.LerpUnclamped(alphaFrom, alphaTo, s);
                 yield return null;
             }
-            panelGroup.alpha = alphaTo;
+            _panelGroup.alpha = alphaTo;
         }
 
         private BabahNode.Node ResolveNode(BabahNode.Node node)
@@ -218,16 +219,16 @@ namespace BabahWork.Dialogue
 
             _currentNode = node;
 
-            if (speakerText != null)
+            if (_speakerText != null)
             {
                 string speakerName = Localize(node.speakerLocKey, node.speakerName);
-                speakerText.text = speakerName;
+                _speakerText.text = speakerName;
             }
 
-            if (dialogueText != null)
+            if (_dialogueText != null)
             {
                 string localized = Localize(node.locKey, node.text);
-                dialogueText.text = localized;
+                _dialogueText.text = localized;
             }
 
             ClearChoices();
@@ -254,7 +255,7 @@ namespace BabahWork.Dialogue
             for (int i = 0; i < node.choices.Count; i++)
             {
                 int index = i;
-                GameObject btnObj = Instantiate(choiceButtonPrefab, choicesContainer);
+                GameObject btnObj = Instantiate(_choiceButtonPrefab, _choicesContainer);
                 btnObj.name = $"Choice_{index}";
 
                 Transform textChild = btnObj.transform.Find("DialogText");
@@ -276,7 +277,7 @@ namespace BabahWork.Dialogue
                 }
 
                 HoverColorChanger hover = btnObj.AddComponent<HoverColorChanger>();
-                hover.hoverColor = hoverColor;
+                hover.hoverColor = _hoverColor;
                 hover.Setup(btnText, bgImage);
 
                 Button button = btnObj.GetComponent<Button>();
@@ -297,18 +298,18 @@ namespace BabahWork.Dialogue
 
         private void ShowContinueButton(BabahNode.Node targetNode)
         {
-            if (continueOnClickPanel && panel != null)
+            if (_continueOnClickPanel && _panel != null)
             {
-                if (panel.GetComponent<Image>() == null && panel.GetComponent<TextMeshProUGUI>() == null)
+                if (_panel.GetComponent<Image>() == null && _panel.GetComponent<TextMeshProUGUI>() == null)
                 {
-                    Image img = panel.gameObject.AddComponent<Image>();
+                    Image img = _panel.gameObject.AddComponent<Image>();
                     img.color = Color.clear;
                     img.raycastTarget = true;
                 }
 
-                Button panelBtn = panel.GetComponent<Button>();
+                Button panelBtn = _panel.GetComponent<Button>();
                 if (panelBtn == null)
-                    panelBtn = panel.gameObject.AddComponent<Button>();
+                    panelBtn = _panel.gameObject.AddComponent<Button>();
                 panelBtn.transition = Selectable.Transition.None;
                 panelBtn.onClick.RemoveAllListeners();
                 panelBtn.onClick.AddListener(() =>
@@ -316,17 +317,17 @@ namespace BabahWork.Dialogue
                     ClearChoices();
                     OnChoiceSelected(targetNode);
                 });
-                _activeButtons.Add(panelBtn.gameObject);
+                _activePanelButton = panelBtn;
             }
             else
             {
-                GameObject btnObj = Instantiate(choiceButtonPrefab, choicesContainer);
+                GameObject btnObj = Instantiate(_choiceButtonPrefab, _choicesContainer);
                 btnObj.name = "Continue";
 
                 TextMeshProUGUI btnText = btnObj.GetComponentInChildren<TextMeshProUGUI>();
                 if (btnText != null)
                 {
-                    btnText.text = continueButtonText;
+                    btnText.text = _continueButtonText;
                     btnText.raycastTarget = false;
                 }
 
@@ -359,17 +360,17 @@ namespace BabahWork.Dialogue
         {
             ClearChoices();
 
-            if (dialogueText != null)
+            if (_dialogueText != null)
             {
                 float t = 0f;
-                float startAlpha = dialogueText.alpha;
+                float startAlpha = _dialogueText.alpha;
                 while (t < 1f)
                 {
-                    t += Time.deltaTime / textFadeDuration;
-                    dialogueText.alpha = Mathf.LerpUnclamped(startAlpha, 0f, t);
+                    t += Time.deltaTime / _textFadeDuration;
+                    _dialogueText.alpha = Mathf.LerpUnclamped(startAlpha, 0f, t);
                     yield return null;
                 }
-                dialogueText.alpha = 0f;
+                _dialogueText.alpha = 0f;
             }
 
             BabahNode.Node resolved = ResolveNode(nextNode);
@@ -377,16 +378,16 @@ namespace BabahWork.Dialogue
             if (resolved is DialogueNode dn)
             {
                 DisplayNode(dn);
-                if (dialogueText != null)
+                if (_dialogueText != null)
                 {
                     float t = 0f;
                     while (t < 1f)
                     {
-                        t += Time.deltaTime / textFadeDuration;
-                        dialogueText.alpha = Mathf.LerpUnclamped(0f, 1f, t);
+                        t += Time.deltaTime / _textFadeDuration;
+                        _dialogueText.alpha = Mathf.LerpUnclamped(0f, 1f, t);
                         yield return null;
                     }
-                    dialogueText.alpha = 1f;
+                    _dialogueText.alpha = 1f;
                 }
             }
             else
@@ -403,30 +404,30 @@ namespace BabahWork.Dialogue
             if (_zoomCoroutine != null)
                 StopCoroutine(_zoomCoroutine);
 
-            if (speakerText != null)
-                speakerText.text = string.Empty;
+            if (_speakerText != null)
+                _speakerText.text = string.Empty;
 
-            if (dialogueText != null)
-                dialogueText.text = string.Empty;
+            if (_dialogueText != null)
+                _dialogueText.text = string.Empty;
 
             _activeCoroutine = StartCoroutine(EndSequence());
         }
 
         private IEnumerator EndSequence()
         {
-            if (cameraHolder != null && _lookTarget != null)
+            if (_cameraHolder != null && _lookTarget != null)
             {
                 float t = 0f;
                 while (t < 1f)
                 {
-                    t += Time.deltaTime * zoomSpeed;
+                    t += Time.deltaTime * _zoomSpeed;
                     float s = Mathf.SmoothStep(0f, 1f, t);
-                    cameraHolder.position = Vector3.Lerp(cameraHolder.position, _originalCamPos, s);
-                    cameraHolder.rotation = Quaternion.Slerp(cameraHolder.rotation, _originalCamRot, s);
+                    _cameraHolder.position = Vector3.Lerp(_cameraHolder.position, _originalCamPos, s);
+                    _cameraHolder.rotation = Quaternion.Slerp(_cameraHolder.rotation, _originalCamRot, s);
                     yield return null;
                 }
-                cameraHolder.position = _originalCamPos;
-                cameraHolder.rotation = _originalCamRot;
+                _cameraHolder.position = _originalCamPos;
+                _cameraHolder.rotation = _originalCamRot;
                 _lookTarget = null;
             }
 
@@ -439,6 +440,12 @@ namespace BabahWork.Dialogue
 
         private void ClearChoices()
         {
+            if (_activePanelButton != null)
+            {
+                _activePanelButton.onClick.RemoveAllListeners();
+                _activePanelButton = null;
+            }
+
             foreach (GameObject btn in _activeButtons)
             {
                 if (btn != null)
@@ -454,13 +461,13 @@ namespace BabahWork.Dialogue
 
         private void Freeze()
         {
-            foreach (var comp in freezeComponents)
+            foreach (var comp in _freezeComponents)
             {
                 if (comp != null)
                     comp.enabled = false;
             }
 
-            if (autoFreezeCursor)
+            if (_autoFreezeCursor)
             {
                 _wasCursorVisible = Cursor.visible;
                 _prevLockState = Cursor.lockState;
@@ -471,13 +478,13 @@ namespace BabahWork.Dialogue
 
         private void Unfreeze()
         {
-            foreach (var comp in freezeComponents)
+            foreach (var comp in _freezeComponents)
             {
                 if (comp != null)
                     comp.enabled = true;
             }
 
-            if (autoFreezeCursor)
+            if (_autoFreezeCursor)
             {
                 Cursor.visible = _wasCursorVisible;
                 Cursor.lockState = _prevLockState;

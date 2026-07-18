@@ -11,6 +11,7 @@ namespace BabahWork.Dialogue
         public DialogueNode input;
 
         public string questEventName;
+        public string locKey;
 
         [Output(ShowBackingValue.Never, ConnectionType.Override, TypeConstraint.None)]
         public DialogueNode output;

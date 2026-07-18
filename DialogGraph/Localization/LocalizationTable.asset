@@ -242,3 +242,37 @@ MonoBehaviour:
     - Check the storage room.
     - "\u0905\u0902\u0921\u0930\u0917\u094D\u0930\u093E\u0909\u0902\u0921 \u0930\u0942\u092E
       \u0915\u093E \u0928\u093F\u0930\u0940\u0915\u094D\u0937\u0923 \u0915\u0930\u0947\u0902"
+  - key: test_DialogueNode_1c0d45a2
+    texts:
+    - "\u041F\u0440\u0438\u0432\u0435\u0442, \u044F \u0434\u043E\u043B\u0431\u043E\u0435\u0431,
+      \u0430 \u0442\u044B?"
+    - Salut, je suis un connard, et toi ?
+    - Hi, I'm an idiot, and you?
+    - "\u0928\u092E\u0938\u094D\u0924\u0947, \u092E\u0948\u0902 \u092C\u0947\u0935\u0915\u0942\u092B
+      \u0939\u0942\u0901, \u0914\u0930 \u0924\u0941\u092E?"
+  - key: test_DialogueNode_3da2fddb_speaker
+    texts:
+    - "\u0414\u043E\u043B\u0431\u043E\u0435\u0431"
+    - "Esp\xE8ce d'abruti"
+    - You're an idiot
+    - "\u0927\u0942\u0930\u094D\u0924"
+  - key: test_Choice_7b1da22b
+    texts:
+    - "\u0410 \u044F \u0442\u043E\u0436\u0435"
+    - Moi aussi.
+    - Me too
+    - "\u092E\u0941\u091D\u0947 \u092D\u0940\u0964"
+  - key: test_DialogueNode_79781e30
+    texts:
+    - "\u041E\u0442\u043B\u0438\u0447\u043D\u043E! \u041C\u044B \u043E\u0431\u0430
+      \u0434\u043E\u043B\u0431\u043E\u0435\u0431\u0430"
+    - "Tr\xE8s bien ! On est deux abrutis."
+    - Great! We're both idiots.
+    - "\u092C\u0939\u0941\u0924 \u0905\u091A\u094D\u091B\u093E! \u0939\u092E \u0926\u094B\u0928\u094B\u0902
+      \u092E\u0942\u0930\u094D\u0916 \u0939\u0948\u0902"
+  - key: test_DialogueNode_aa467eaa_speaker
+    texts:
+    - "\u0414\u043E\u043B\u0431\u043E\u0435\u0431"
+    - "D\xE9bile."
+    - You're an idiot
+    - "\u0924\u0941\u092E\u094D\u0939\u093E\u0930\u093E \u092C\u093E\u092A"

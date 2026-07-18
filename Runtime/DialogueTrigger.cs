@@ -5,12 +5,12 @@ namespace BabahWork.Dialogue
     public class DialogueTrigger : MonoBehaviour
     {
         [Header("Dialogue")]
-        public DialogueGraph dialogueGraph;
+        [SerializeField] private DialogueGraph _dialogueGraph;
 
         [Header("Trigger Settings")]
-        public bool autoStart = false;
-        public bool oneTime = true;
-        public KeyCode interactKey = KeyCode.E;
+        [SerializeField] private bool _autoStart = false;
+        [SerializeField] private bool _oneTime = true;
+        [SerializeField] private KeyCode _interactKey = KeyCode.E;
 
         private bool _used;
         private bool _playerInRange;
@@ -21,10 +21,10 @@ namespace BabahWork.Dialogue
             if (_runner == null)
                 _runner = FindObjectOfType<DialogueRunner>();
 
-            if (autoStart && _runner != null)
+            if (_autoStart && _runner != null)
             {
                 _used = true;
-                var start = dialogueGraph != null ? dialogueGraph.StartNode() : null;
+                var start = _dialogueGraph != null ? _dialogueGraph.StartNode() : null;
                 if (start != null)
                     _runner.StartDialogue(start);
             }
@@ -36,10 +36,10 @@ namespace BabahWork.Dialogue
 
             _playerInRange = true;
 
-            if (autoStart && !_used && _runner != null)
+            if (_autoStart && !_used && _runner != null)
             {
                 _used = true;
-                var start = dialogueGraph != null ? dialogueGraph.StartNode() : null;
+                var start = _dialogueGraph != null ? _dialogueGraph.StartNode() : null;
                 if (start != null)
                     _runner.StartDialogue(start);
             }
@@ -53,9 +53,9 @@ namespace BabahWork.Dialogue
 
         private void Update()
         {
-            if (_playerInRange && !_used && Input.GetKeyDown(interactKey))
+            if (_playerInRange && !_used && Input.GetKeyDown(_interactKey))
             {
-                _used = oneTime;
+                _used = _oneTime;
                 StartDialogue();
             }
         }
@@ -72,7 +72,7 @@ namespace BabahWork.Dialogue
                 }
             }
 
-            var start = dialogueGraph != null ? dialogueGraph.StartNode() : null;
+            var start = _dialogueGraph != null ? _dialogueGraph.StartNode() : null;
             if (start != null)
                 _runner.StartDialogue(start);
             else

@@ -10,24 +10,9 @@ namespace BabahWork.Dialogue
         {
             public string eventName;
             public string questText;
-            public string questLocKey;
         }
 
         public QuestEntry[] quests;
-
-#if UNITY_EDITOR
-        [ContextMenu("Generate Loc Keys")]
-        private void GenerateLocKeys()
-        {
-            if (quests == null) return;
-            for (int i = 0; i < quests.Length; i++)
-            {
-                if (string.IsNullOrEmpty(quests[i].questLocKey))
-                    quests[i].questLocKey = $"{gameObject.name}_Quest_{System.Guid.NewGuid().ToString("N")[..8]}";
-            }
-            UnityEditor.EditorUtility.SetDirty(this);
-        }
-#endif
 
         public void OnDialogueEvent(string eventName)
         {
@@ -36,7 +21,7 @@ namespace BabahWork.Dialogue
             {
                 if (q.eventName == eventName)
                 {
-                    string text = Localize(q.questLocKey, q.questText);
+                    string text = Localize(q.eventName, q.questText);
                     QuestNotification note = GetComponent<QuestNotification>();
                     if (note != null)
                         note.ShowQuest(text);

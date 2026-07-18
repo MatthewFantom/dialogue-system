@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using TMPro;
 
@@ -5,26 +6,48 @@ namespace BabahWork.Dialogue
 {
     public class QuestNotification : MonoBehaviour
     {
-        public GameObject questPanel;
+        public CanvasGroup canvasGroup;
         public TextMeshProUGUI questText;
-        public float displayDuration = 4f;
+        public float fadeDuration = 0.5f;
 
         private void Awake()
         {
-            questPanel.SetActive(false);
+            if (canvasGroup == null)
+                canvasGroup = GetComponent<CanvasGroup>();
+            if (canvasGroup != null)
+            {
+                canvasGroup.alpha = 0f;
+                canvasGroup.interactable = true;
+                canvasGroup.blocksRaycasts = true;
+            }
         }
 
         public void ShowQuest(string questName)
         {
-            StopAllCoroutines();
+            if (questText == null)
+            {
+                Debug.LogWarning($"[QuestNotification] questText is not assigned on {gameObject.name}");
+                return;
+            }
+
             questText.text = questName;
-            questPanel.SetActive(true);
-            Invoke(nameof(Hide), displayDuration);
+            StopAllCoroutines();
+            StartCoroutine(Fade(1f));
         }
 
-        private void Hide()
+        private System.Collections.IEnumerator Fade(float targetAlpha)
         {
-            questPanel.SetActive(false);
+            if (canvasGroup == null) yield break;
+
+            float startAlpha = canvasGroup.alpha;
+            float t = 0f;
+            while (t < 1f)
+            {
+                t += Time.deltaTime / fadeDuration;
+                canvasGroup.alpha = Mathf.LerpUnclamped(startAlpha, targetAlpha, t);
+                yield return null;
+            }
+            canvasGroup.alpha = targetAlpha;
         }
     }
 }
