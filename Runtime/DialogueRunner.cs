@@ -106,9 +106,6 @@ namespace BabahWork.Dialogue
                 yield break;
             }
 
-            if (_dialogueText != null)
-                _dialogueText.alpha = 1f;
-
             DisplayNode(dn);
             yield return FadePanel(0f, 1f);
         }
