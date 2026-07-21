@@ -1,0 +1,17 @@
+{
+    "name": "DialogueSystem.Runtime",
+    "rootNamespace": "BabahWork.Dialogue",
+    "references": [
+        "Unity.TextMeshPro",
+        "BabahNode.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

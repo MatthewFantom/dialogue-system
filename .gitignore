@@ -1,0 +1,11 @@
+# Unity
+Library/
+Temp/
+*.csproj
+*.sln
+*.userprefs
+*.unityproj
+*.pidb
+*.booproj
+sysinfo.txt
+*.DS_Store

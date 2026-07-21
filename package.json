@@ -1,0 +1,27 @@
+{
+  "name": "com.babahwork.dialogue",
+  "version": "1.0.9",
+  "displayName": "BabahWork Dialogue System",
+  "description": "Dialogue system with graph editor, localization, and AI integration",
+  "unity": "2022.3",
+  "author": {
+    "name": "BabahWork",
+    "url": ""
+  },
+  "keywords": [
+    "dialogue",
+    "localization",
+    "graph"
+  ],
+  "dependencies": {
+    "com.unity.textmeshpro": "3.0.7"
+  },
+  "hideInEditor": false,
+  "samples": [
+    {
+      "displayName": "Demo Scene",
+      "description": "Basic dialogue panel prefab and test scene",
+      "path": "Samples~/DemoScenes"
+    }
+  ]
+}
