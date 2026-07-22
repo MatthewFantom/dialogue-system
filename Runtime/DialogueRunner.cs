@@ -45,11 +45,15 @@ namespace BabahWork.Dialogue
         private readonly List<GameObject> _activeButtons = new();
         private Button _activePanelButton;
         private Coroutine _activeCoroutine;
+        private Color _defaultTextColor;
 
         private void Awake()
         {
             if (_panelGroup != null)
                 _panelGroup.alpha = 0f;
+
+            if (_dialogueText != null)
+                _defaultTextColor = _dialogueText.color;
         }
 
         private void Start()
@@ -90,6 +94,9 @@ namespace BabahWork.Dialogue
             StopAllCoroutines();
 
             Freeze();
+
+            if (_dialogueText != null)
+                _dialogueText.color = _defaultTextColor;
 
             if (_panelGroup != null)
                 _panelGroup.alpha = 0f;
